@@ -78,7 +78,7 @@ scripts/verify-clean.sh OUTPUT_VIDEO VERIFY_DIR # 成品验收（必须是 1080�
 - 合成后看 `composite-captions.py` 的「清单外被重绘」报告，标着 `caption-like` 的段多半是漏掉的字。补进 `CAPTIONS` 再合成。
 - 验收时两遍扫描都跑，宽松扫描报出来的每一段都要截原片和成品的对比图人眼确认。
 
-**字幕小而分散时：一个高框 + Remove text，一次任务搞定。** 面板上的模式是 Remove watermark / **Remove text** / Remove mosaic / Quick blur，没有「Remove subtitles」。Edimakor 5.3 起没有这个选项了，改为在去除页侧栏里点独立工具 **Text Remover**，用法相同。Remove text 只重绘它识别出的文字，包装袋、瓶身上的字会保留。所以框可以拉得又高又宽（例如 y≈460–1720 全宽），反正合成时只在每条字幕的矩形里贴回，框大不损画质。
+**字幕带底条时优先 Watermark Remover。** 精确框选文字、阴影和底条，不默认 Text Remover 后补黑条。短暂、位置特殊的字幕可保留并列出时间/帧号，留给用户后期自行裁剪；不要为几帧扩大整片修复区。用户只要求底部字幕时，只处理底部，其他不动。
 
 **合成时别用 `-shortest`。** 原片音轨常比视频短几毫秒，`-shortest` 会悄悄砍掉最后几帧。`composite-captions.py` 用的是 `-frames:v` 原片帧数。
 
@@ -109,7 +109,7 @@ scripts/verify-clean.sh OUTPUT_VIDEO VERIFY_DIR # 成品验收（必须是 1080�
 - 源文件只读，所有中间产物写到调用方指定的工作目录。
 - 仓库里不保存 API key、签名 URL、任务 UUID、额度余额、用户名、源视频、截图或日志。
 - 临时 URL 只存在于进程输出里，不写进清单、报告或 Git。
-- 云端提交视为消耗付费额度：提交前确认文件与区域，只提交一次，绝不购买额度。
+- 积分规则（2026-11-02 最新）：核对文件、选区、界面实际费用及余额后，单次超过100积分必须先报给用户并等待明确批准，低于100可按已有授权自动提交；恰好100若遇到先确认。不拆单绕过审批，不自行充值或购买。每个任务只提交一次，失败或卡住先恢复原任务。
 - 生成式修补可能损坏食材、手、器具、包装或界面文字。整帧擦除前必须明确警告，并单独保留未加工的原始结果以便对比。
 
 ## 局限
@@ -139,3 +139,7 @@ the source resolution (a per-caption feathered composite, or a disclosed full-fr
 onto 1080x1920 with black padding when the aspect is not 9:16, never cropped or stretched, with
 audio copied and every frame kept; the verify script fails on any other size. HitPaw is a paid
 dependency; this skill never purchases credits.
+
+## 字幕范围与画质
+
+文字和底条一起去除优先 **Watermark Remover**；短暂特殊位置字幕可保留并标时间，不擅自删帧。用户只要求底部字幕时，只处理底部，不扩展到其他工具或修复试验。验收需要检查修复区域的运动画质，不能只看无字扫描或区域外PSNR。

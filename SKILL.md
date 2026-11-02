@@ -5,6 +5,24 @@ description: Remove burned-in or hardcoded subtitles from MP4/MOV cooking and sh
 
 # HitPaw Remove Hardsubs
 
+## Subtitle quality and brief exceptions (user preference, 2026-11-02)
+
+- **Prioritize Watermark Remover for subtitles with a backing bar**: select the complete text, shadow and bar together. Do not default to Text Remover followed by filling the leftover bar. Text Remover is an alternative only when a representative sample demonstrates complete, natural removal; do not automatically switch to Object Remover.
+- For a subtitle in an unusual position that appears for only a few frames or a very short interval, leave it intact when repair would damage the picture or enlarge the repair region. The user will crop or cut that portion later. Record its exact start/end times or frame numbers in the manifest/report as intentionally retained; do not invent a fixed duration threshold.
+- Prioritize sustained main captions. Inspect the entire frame, but exclude the documented brief exceptions from the removal-region union. Do not expand a whole-video mask or submit another job solely to remove a brief outlier.
+- Keep the full video, frames and audio. The user's statement that they will crop later does **not** authorize the agent to crop, trim, delete frames or cut the timeline. Deliver 1080×1920 as usual; only perform cuts when separately requested.
+- Validate difficult short samples before processing the full video. Inspect the repaired region in motion for smearing, stretched textures, repeated patterns and damaged hands/food/utensils. No-text scans and outside-mask PSNR do not establish repair quality. List intentional residuals separately from failures and never describe a result containing them as completely text-free.
+
+## Respect the requested scope
+
+When the user asks only for bottom subtitles with Watermark Remover, process only the bottom text and its backing bar using that tool. Preserve other titles/text, full duration, audio and delivery geometry. Do not expand into Object Remover, photo repair, temporal reconstruction, extra samples or other cleanup unless the user requests it. Scope-specific user instructions override the general quality workflow below.
+
+## Standing authorization for this user
+
+The user's latest instruction on 2026-11-02 is: “如果积分消耗一次超过100，先报警给我，让我点通过，不到100的没关系”. This supersedes the earlier blanket automatic-submission authorization and the earlier quality-rework instruction not to worry about credits.
+
+Before each credit-consuming submission, prepare the exact file, selected region, current displayed cost and sufficient balance. **If one submission costs more than 100 credits, show that concrete job and its cost to the user and wait for explicit approval before clicking Submit/Remove.** A progress update, silence, elapsed time or an earlier blanket authorization is not approval. For a submission below 100 credits, use the existing standing authorization after these checks. The user did not specify the exactly-100 boundary; if it arises, obtain approval rather than inventing authorization for that case. Do not split an otherwise single job into smaller charges to bypass approval. Record the displayed cost, threshold decision and any explicit approval in the manifest. Never purchase or top up credits. Submit each approved entry once; recover a stalled job rather than paying for a duplicate. Apply the same rule on MacBook and Mini, in Codex and Claude Code.
+
 Remove hard subtitles with an inspect → choose scope → process → retrieve → verify workflow. Keep source files unchanged and place finished files in `~/Movies/去字幕成品/` unless the user specifies otherwise. Every finished file is vertical 1080×1920.
 
 ## Workflow
@@ -14,28 +32,18 @@ Remove hard subtitles with an inspect → choose scope → process → retrieve 
    guessed band. Contact sheets are for judging damage risk, not for measuring position: shrunk to
    thumbnail size, a low-contrast cue is invisible. Run the detector in
    [references/subtitle-scan.md](references/subtitle-scan.md) over every row from 0 to the full
-   height, list the row ranges it reports per frame, and take the union of all of them.
+   height and list the row ranges and durations per frame. Classify brief unusual-position exceptions first; take the union only of captions selected for removal.
    The edge scan only sees **outlined** captions. Plain white captions without a dark stroke
    (small cooking-step labels like 芝麻盐) score almost no edges and come back empty. Also run
    the scan at 30 fps with the row threshold lowered to 15, and look at every frame it flags.
-   Treat the union as a floor, not the whole truth: pad the box generously.
-3. Choose the region from that union:
-   - Use a tight band when the union stays within one stripe; pad it 20–30px top and bottom.
-   - When small cues are scattered over a tall stretch (for example y≈500–1650 on a 1920 frame),
-     one tall full-width box in **Remove text** mode is one job. Remove text repaints only the text
-     it detects, and it leaves packaging and label text alone. The composite in step 10 then keeps
-     source pixels everywhere except a rectangle around each caption, so a tall box costs no
-     resolution.
-   - Use the full visible video frame when the cues are scattered too far to band together.
-   - Warn that full-frame removal may erase meaningful text on packaging, signs, interfaces, or utensils.
-   - A band that is too wide costs nothing, because pixels outside it still come from the source.
-     A band that misses one cue costs a whole second job.
+   Check the selected captions visually and use a modest margin covering text, shadow and backing; avoid unnecessary repair area.
+3. Choose precise regions for the captions selected for removal. Cover their text, shadows and backing bars with a modest margin. Split by shot/position where practical; do not use a tall full-width box just to include brief outliers. Wider masks can damage real image content. Use full-frame repair only if required sustained captions genuinely demand it, with sample-based visual validation.
 4. Copy or link an awkward Unicode filename to an ASCII working filename when the macOS file picker is unreliable. Never alter the source.
 5. Drive HitPaw Edimakor in **background app mode** (`app_screenshot` / `app_click` / `app_drag`), so the user keeps their mouse and their frontmost app while you work. Full-screen control is permitted only for the file-open dialog, and only as keyboard actions — see [references/hitpaw-gui.md](references/hitpaw-gui.md). Prefer accessibility elements; use coordinates only after reading the current screenshot. Re-measure the preview rectangle whenever the window changes.
-6. Read the AI-credit balance in the header **before** you commit to a plan, and confirm the job fits inside it. The Remove button shows the task price next to the balance; if the balance is short, say so and stop rather than discovering it at the click. Never buy credits.
-7. Choose the removal mode. Before 5.3 the panel offers Remove watermark, **Remove text**, Remove mosaic and Quick blur (there is no "Remove subtitles"); use Remove text for captions. In Edimakor 5.3 and later, open **Text Remover** from the sidebar of the remover page instead (see "Edimakor 5.3 changes" in the GUI notes). Set the selected region, submit once, and accept the 1080P compatibility conversion. That Confirm button sits in a separate dialog window that refuses background clicks. Give it one foreground click, or ask the user to click it when its process cannot be granted. Do not resubmit a slow task because that can consume credits again.
+6. Apply the per-submission credit approval rule above. Read the AI-credit balance in the header **before** you commit to a plan, and confirm the job fits inside it. The Remove button shows the task price next to the balance; if the balance is short, say so and stop rather than discovering it at the click. Never buy credits.
+7. Prioritize **Watermark Remover** (older UI: Remove watermark) for text plus backing bars. Inspect the current UI and sample results rather than assuming all subtitles need Text Remover. Set the precise selected region and verify displayed cost/balance, submit once, and handle any compatibility conversion on the execution host. Do not resubmit a slow task; recover it from logs. A deliberate quality rework needs applicable user authorization and a separate manifest entry.
 8. Poll the newest HitPaw log for a new result URL with `scripts/fetch-result.sh --wait OUTPUT`. The script switches the known US OSS host to its acceleration endpoint automatically.
-9. Inspect the downloaded result at one frame per second across its entire duration. If a final nutrition card or other text panel remains, trim at the first frame where it appears rather than trying to reconstruct the covered image.
+9. Inspect the downloaded result at one frame per second across its entire duration. If a brief special-position title or panel is intentionally retained, list its frame/time range for the user to crop later. Do not trim or remove frames without a separate user request; persistent residual captions still require review.
 10. Restore the source resolution first. HitPaw caps the long edge at 1080, so a 720×1280 or 1080×1920 source comes back as 608×1080. For a band or tall-box region, paste HitPaw pixels back inside **one feathered rectangle per confirmed caption** and keep the source everywhere else. Run the scripts with a Python that has numpy; the newest system/Homebrew Python often lacks it.
     - **Captions list.** `scripts/build-captions.py SOURCE CAPTIONS --sheet WORK_DIR/sheets` drafts `CAPTIONS`, one line per caption: `start end y0 y1 name`, in source frame numbers (inclusive) and source rows. It runs the loose 30 fps scan, clusters bands that persist for at least 8 frames with row drift under 10, and refines each start and end from per-frame edge counts in that caption's rows. View every sheet. Each strip must show its caption only in the middle panel, with the frame before and the frame after clean. Lines marked `#?` are suspects (wrong height, weak on/off contrast, no hard cut); keep one only after looking at it. The edge scan cannot see unstroked white text or emoji stickers, so add those lines by hand. The draft is for isolated captions. For a fixed band where captions follow each other back to back, or wrap onto two lines, it flags everything: write those lines by hand, one per stretch, with rows covering every text line. Details: [references/subtitle-scan.md](references/subtitle-scan.md).
     - **Composite.** `scripts/composite-captions.py SOURCE HITPAW CAPTIONS RESTORED --box X0 X1 Y0 Y1` (`--box` = the HitPaw selection in source pixels) measures the frame offset. Each caption's rectangle is where HitPaw changed pixels near its rows during its frames, padded and feathered. The script blends the Y, U and V planes directly, tags the raw input with the source's colour description, copies the source audio and writes `RESTORED.rects.json`.
@@ -51,7 +59,7 @@ Remove hard subtitles with an inspect → choose scope → process → retrieve 
 - Never store API keys, signed URLs, task UUIDs, account balances, user names, source videos, screenshots, logs, or absolute home paths in this skill.
 - Resolve the home directory at runtime. Keep temporary URLs only in process output.
 - Preserve original media. Write intermediates under a caller-provided work directory.
-- Treat cloud submission as consuming paid credits. Confirm the exact file and region before clicking Remove, then submit only once.
+- Treat cloud submission as consuming paid credits. Verify the exact file, region, displayed cost and sufficient balance before clicking Remove. Apply the per-submission credit rule above, including explicit approval for a charge over 100 credits, then submit only once.
 - If removal visibly damages food, hands, tools, or other important content, report it and keep the raw processed result for comparison.
 
 ## GUI details

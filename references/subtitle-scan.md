@@ -104,14 +104,11 @@ line. The composite and the acceptance check handle that list normally.
 
 ## Turning the scan into a region
 
-Take the union of every band the scan reported across the whole clip, then pad 20–30px on each
-side. Padding is nearly free: pixels outside the removal region come from the source either way.
-Missing one cue is not free, because the fix is a second paid job on the same clip.
+Classify all detected cues before selecting a region. Brief unusual-position cues may be intentionally retained under the user preference in SKILL.md; record their frame/time ranges. Union only captions selected for removal and add a modest margin for text, shadow and backing. Do not enlarge a whole-video region to catch a brief outlier: wider repairs can damage real content.
 
 ## Verifying afterwards
 
-Run the identical scan on the finished file, plus the 30 fps threshold-15 pass. An empty strict
-result across every frame is necessary but not sufficient: the strict scan is blind to unstroked
+Run the identical scan on the finished file, plus the 30 fps threshold-15 pass. An empty strict result is expected outside documented intentional brief exceptions, but is not sufficient: the strict scan is blind to unstroked
 captions, so view a source-vs-final crop of every stretch the loose pass flags. Inspecting a
 handful of thumbnails is not a check. Report the
 frame range and row band of anything that survives. `build-captions.py RESTORED OUT.txt --sheet

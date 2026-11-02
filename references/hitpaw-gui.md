@@ -1,5 +1,7 @@
 # HitPaw Edimakor operational notes
 
+> Credit gate: follow the latest per-submission rule in SKILL.md. A charge over 100 credits requires explicit user approval before submitting; prepare the exact file/region/cost first. Do not split a job to bypass this gate.
+
 ## Control mode: stay in the background
 
 Drive HitPaw with the background app tools so the user's mouse, keyboard focus and frontmost
@@ -105,13 +107,7 @@ A HitPaw task takes exactly **one** box, in both Remove watermark and Remove tex
 on empty canvas or right-clicking adds no second box. So one task covers several positions only
 when a single rectangle spans all of them.
 
-When two positions are far apart, don't widen one box over the space between them (a tall box
-repaints everything in between). Handle each position with its own job. Example: a caption band on
-every frame plus a title on the first 3 frames. Submit the full video with the band selected. Then
-submit a short clip of just the title frames with the title selected. Composite each result only
-inside its own mask and frame range (`enable='lte(n,2)'` for the title). The clip must be **at
-least 2 seconds** long, or Edimakor rejects it ("only videos of 2 seconds or longer"). A 2.5 s clip
-cost 3 credits.
+When positions are far apart, first classify brief unusual-position captions as intentional exceptions per SKILL.md. For example, leave a title on the first three frames and record its time range for the user; do not expand the main caption box or create another paid job just for it. For sustained captions that genuinely need separate regions, process them separately and composite only within their own masks and frame ranges. Confirm the current UI's minimum clip duration before preparing a sample.
 
 Before drawing, maximize the window by double-clicking its title bar. In the default small window
 one screen point covers about eight source pixels.
@@ -146,7 +142,7 @@ Then conform to the delivery format with `scripts/conform-vertical.sh RESTORED F
   moves the window and sends no input, so the AppleScript ban on the open panel does not apply.
 - **Text Remover is its own tool.** The Watermark Remover tile now opens a full-window page whose
   sidebar lists Watermark Remover, **Text Remover**, Mosaic Remover, Object Remover and Quick Blur.
-  The old "Remove text" radio is gone. Use **Text Remover**; a sidebar click is safe. It still takes one box, and the Remove button
+  The old "Remove text" radio is gone. **Prioritize Watermark Remover for subtitles with a backing bar**, selecting text, shadow and bar together. Text Remover is only an alternative after a representative sample passes. The remover takes one box, and the Remove button
   shows the price (`Remove 🪙 9` for an 8.6 s clip).
 - **1080P Confirm** belongs to the helper process "Hitpaw Video Editor Gunner", which cannot be
   granted (`request_access` reports it as not installed). Ask the user to click Confirm once, then
@@ -185,6 +181,6 @@ instead of waiting or re-downloading.
 
 - Inspect at least one frame per second for the full duration.
 - Inspect scene transitions and the first and last second more densely when needed.
-- Confirm no title, instruction subtitle, watermark-like subtitle, or final information card remains.
+- Review all remaining text. Document brief unusual-position captions deliberately retained for the user to crop later; ensure sustained main captions are removed. Never crop or trim automatically.
 - Confirm important visual content has not been erased unacceptably.
 - Confirm H.264/AAC playback compatibility, exactly 1080×1920 with square pixels, the expected duration, and a full error-free decode. `scripts/verify-clean.sh` fails on any other size.
