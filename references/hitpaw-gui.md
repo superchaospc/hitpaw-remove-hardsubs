@@ -142,7 +142,7 @@ Then conform to the delivery format with `scripts/conform-vertical.sh RESTORED F
   moves the window and sends no input, so the AppleScript ban on the open panel does not apply.
 - **Text Remover is its own tool.** The Watermark Remover tile now opens a full-window page whose
   sidebar lists Watermark Remover, **Text Remover**, Mosaic Remover, Object Remover and Quick Blur.
-  The old "Remove text" radio is gone. **Prioritize Watermark Remover for subtitles with a backing bar**, selecting text, shadow and bar together. Text Remover is only an alternative after a representative sample passes. The remover takes one box, and the Remove button
+  The old "Remove text" radio is gone. Check the active sidebar tool after opening the page. Use **Text Remover** for plain hard subtitles, including outlined or shadowed text. For a solid or translucent bar or box, prefer **Watermark Remover** and tightly select the full backing together with the text, outline and shadow. Check the preview in motion before submitting once. The remover takes one box, and the Remove button
   shows the price (`Remove 🪙 9` for an 8.6 s clip).
 - **1080P Confirm** belongs to the helper process "Hitpaw Video Editor Gunner", which cannot be
   granted (`request_access` reports it as not installed). Ask the user to click Confirm once, then
